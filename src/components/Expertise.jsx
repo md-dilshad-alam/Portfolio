@@ -1,4 +1,4 @@
-import Experience from "./experience";
+import Experience from "./Experience";
 
 
 const Expertise = () => {
@@ -13,22 +13,6 @@ const Expertise = () => {
       />
 
       <Experience
-        title="Software Intern"
-        description="I create clean and modern user interfaces with good UX principles."
-        tools={["Html", "CSS", "React", "JavaScript", "Bootsterap"]}
-      />
- <Experience
-        title="Software Intern"
-        description="I create clean and modern user interfaces with good UX principles."
-        tools={["Html", "CSS", "React", "JavaScript", "Bootsterap"]}
-      />
-       <Experience
-        title="Software Intern"
-        description="I create clean and modern user interfaces with good UX principles."
-        tools={["Html", "CSS", "React", "JavaScript", "Bootsterap"]}
-      />
-
-       <Experience
         title="Software Intern"
         description="I create clean and modern user interfaces with good UX principles."
         tools={["Html", "CSS", "React", "JavaScript", "Bootsterap"]}
