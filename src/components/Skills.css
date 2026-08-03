@@ -1,0 +1,103 @@
+.skills {
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.skills::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+  opacity: 0.2;
+}
+
+.skills__header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.skills__header .section-badge {
+  margin-bottom: 16px;
+}
+
+.skills__header .section-subtitle {
+  margin: 0 auto;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skills__card {
+  padding: 28px;
+  cursor: default;
+  transition: var(--transition-base);
+  border: 1px solid var(--border-card);
+}
+
+.skills__card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.skills__card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.skills__card-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.skills__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills__tag {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tag-color, var(--accent-primary));
+  background: color-mix(in srgb, var(--tag-color, var(--accent-primary)) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tag-color, var(--accent-primary)) 20%, transparent);
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+  cursor: default;
+}
+
+.skills__tag:hover {
+  background: color-mix(in srgb, var(--tag-color, var(--accent-primary)) 16%, transparent);
+  border-color: color-mix(in srgb, var(--tag-color, var(--accent-primary)) 40%, transparent);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+  .skills__header {
+    margin-bottom: 44px;
+  }
+}

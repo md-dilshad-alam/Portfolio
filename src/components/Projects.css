@@ -1,0 +1,221 @@
+.projects {
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.projects::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+  opacity: 0.2;
+}
+
+.projects__header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.projects__header .section-subtitle {
+  margin: 0 auto;
+}
+
+/* Grid */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Card */
+.projects__card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-card);
+  overflow: hidden;
+  transition: var(--transition-base);
+  cursor: default;
+}
+
+/* Band */
+.projects__card-band {
+  height: 120px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.projects__card-band-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(15, 23, 42, 0.35);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.projects__card-band-number {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.5);
+  letter-spacing: 0.5px;
+}
+
+/* Body */
+.projects__card-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.projects__card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.projects__subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.projects__title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.projects__desc {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* Features */
+.projects__features {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.projects__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.projects__feature-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+/* Tech */
+.projects__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.projects__tech-tag {
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+}
+
+.projects__tech-tag:hover {
+  color: var(--accent-primary);
+  border-color: var(--border-subtle);
+}
+
+/* Links */
+.projects__links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.projects__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.projects__link--github {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-card);
+}
+
+.projects__link--github:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-glow-soft);
+}
+
+.projects__link--demo {
+  color: #0F172A;
+  font-weight: 700;
+  border: none;
+}
+
+.projects__link--wip {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed rgba(255,255,255,0.1);
+  border-radius: var(--radius-full);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+  .projects__card-body {
+    padding: 22px 18px;
+  }
+}
