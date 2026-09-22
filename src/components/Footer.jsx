@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Heart, Zap, Mail } from "lucide-react";
+import { Heart, Zap, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { personalInfo } from "../data/index";
 import resume from "../assets/public/resume.pdf";
@@ -33,10 +33,10 @@ const contactInfo = [
 ];
 
 const socials = [
-  { icon: FaGithub,   href: personalInfo.github,   label: "GitHub"   },
-  { icon: FaLinkedin, href: personalInfo.linkedin,  label: "LinkedIn" },
-  { icon: FaXTwitter, href: "#",                    label: "X"        },
-  { icon: FaYoutube,  href: "#",                    label: "YouTube"  },
+  { icon: FaGithub,   href: personalInfo.github,                                    label: "GitHub"   },
+  { icon: FaLinkedin, href: personalInfo.linkedin,                                   label: "LinkedIn" },
+  { icon: FaXTwitter, href: "https://x.com/MdDilshadA3dr3",                          label: "X"        },
+  { icon: FaYoutube,  href: "https://www.youtube.com/@MohammadDilshadAlam-n7i",      label: "YouTube"  },
 ];
 
 const scrollTo = (href) => {
@@ -74,13 +74,8 @@ const Footer = () => {
               AI Engineer | Generative AI | RAG | LLM | Python | FastAPI
             </p>
 
-            <div className="footer__location">
-              <MapPin size={13} />
-              <span>{personalInfo.location}</span>
-            </div>
-
-            <p className="footer__desc">
-              Building intelligent solutions with AI, from search to real-world applications.
+            <p className="footer__location-line">
+              Bihar, India · Open to Relocate
             </p>
 
             {/* Social icons */}

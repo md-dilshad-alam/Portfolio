@@ -24,6 +24,7 @@ const CareerGoal = () => {
               Currently Looking For
             </h2>
             <p className="cg__desc">{careerGoalData.description}</p>
+            <p className="cg__desc cg__desc--detail">{careerGoalData.detail}</p>
 
             <motion.a
               href="#contact"

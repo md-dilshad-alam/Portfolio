@@ -44,7 +44,7 @@ const Skills = () => {
           <span className="section-badge"><Code2 size={12} /> Skills & Tech</span>
           <h2 className="section-title">Technical Skills</h2>
           <p className="section-subtitle">
-            Tools and technologies I use to build intelligent, scalable, production-ready AI applications and web products.
+            Tools and technologies I use to build intelligent AI applications, backend APIs, and web products.
           </p>
         </motion.div>
 

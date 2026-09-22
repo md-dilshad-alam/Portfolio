@@ -17,7 +17,7 @@ const fadeUp = {
 
 const proofPoints = [
   { icon: Briefcase,      value: "3+",       label: "Internships"     },
-  { icon: FolderKanban,   value: "10+",      label: "AI & Software Projects" },
+  { icon: FolderKanban,   value: "10+",      label: "Projects on GitHub" },
   { icon: GraduationCap,  value: "CGPA 8.50",label: "BCA Graduate"   },
 ];
 
@@ -35,7 +35,7 @@ const Hero = () => {
           {/* Available badge */}
           <motion.div className="hero__badge" variants={fadeUp} initial="hidden" animate="visible" custom={0.1}>
             <Sparkles size={13} />
-            Available for opportunities
+            Available for opportunities · Open to Relocate
           </motion.div>
 
           {/* Name */}

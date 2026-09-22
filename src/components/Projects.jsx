@@ -286,20 +286,32 @@ const Projects = () => {
           })}
         </div>
 
-        {/* Other Projects toggle */}
+        {/* Other Projects toggle — prominent divider */}
         <motion.div
           className="projects__other-header"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <button
-            className="projects__toggle-btn"
-            onClick={() => setShowAll((p) => !p)}
-          >
-            {showAll ? "Hide Other Projects" : `View All Other Projects (${others.length})`}
-            <ChevronRight size={16} className={`projects__toggle-icon ${showAll ? "projects__toggle-icon--open" : ""}`} />
-          </button>
+          <div className="projects__other-divider">
+            <div className="projects__other-divider-line" />
+            <div className="projects__other-divider-content">
+              <span className="projects__other-count">
+                5 Featured AI Projects above · {others.length} more below
+              </span>
+              <button
+                className="projects__toggle-btn"
+                onClick={() => setShowAll((p) => !p)}
+              >
+                {showAll ? (
+                  <>Hide Other Projects <ChevronRight size={15} className="projects__toggle-icon projects__toggle-icon--open" /></>
+                ) : (
+                  <>View All {others.length} Other Projects <ChevronRight size={15} className="projects__toggle-icon" /></>
+                )}
+              </button>
+            </div>
+            <div className="projects__other-divider-line" />
+          </div>
         </motion.div>
 
         {/* Other Projects grid */}

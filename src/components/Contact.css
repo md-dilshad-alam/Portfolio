@@ -66,15 +66,15 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 20px;
+  padding: 14px 18px;
   border: 1px solid var(--border-card);
   cursor: pointer;
   transition: var(--transition-base);
 }
 
 .contact__link-icon {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
@@ -106,28 +106,144 @@
   text-overflow: ellipsis;
 }
 
-/* Right — Form */
+/* Availability block */
+.contact__availability {
+  padding: 20px 22px;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact__avail-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact__avail-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+  flex-shrink: 0;
+  animation: blink-avail 2s ease-in-out infinite;
+}
+
+@keyframes blink-avail {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.contact__avail-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #34D399;
+  letter-spacing: 0.2px;
+}
+
+.contact__avail-items {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-card);
+}
+
+.contact__avail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.contact__avail-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.contact__avail-value {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.contact__avail-value--yes {
+  color: #34D399;
+}
+
+/* Hire Me CTA */
+.contact__hire-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--gradient-accent);
+  color: #0F172A;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+/* ---- Form card ---- */
 .contact__form-card {
-  padding: 40px;
+  padding: 36px 40px;
   border: 1px solid var(--border-card);
 }
 
+.contact__form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 12px;
+}
+
 .contact__form-title {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .contact__form-sub {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-muted);
-  margin-bottom: 32px;
 }
 
+.contact__form-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.contact__form-close:hover {
+  color: var(--text-primary);
+}
+
+/* Form */
 .contact__form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .contact__form-row {
@@ -147,10 +263,19 @@
   font-weight: 600;
   color: var(--text-secondary);
   letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.contact__required {
+  color: #F87171;
+  font-size: 14px;
+  line-height: 1;
 }
 
 .contact__input {
-  padding: 13px 16px;
+  padding: 12px 16px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
@@ -173,17 +298,17 @@
 }
 
 .contact__textarea {
-  min-height: 140px;
+  min-height: 130px;
 }
 
-/* Submit */
+/* Submit button */
 .contact__submit {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 16px;
+  padding: 15px;
   background: var(--gradient-accent);
   color: #0F172A;
   font-size: 15px;
@@ -193,11 +318,7 @@
   cursor: pointer;
   transition: var(--transition-base);
   font-family: inherit;
-}
-
-.contact__submit--sent {
-  background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
-  cursor: default;
+  margin-top: 4px;
 }
 
 .contact__submit--sending {
@@ -209,12 +330,114 @@
   cursor: default;
 }
 
-.contact__error {
-  font-size: 13px;
-  color: #F87171;
+/* ---- Result states ---- */
+.contact__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  padding: 40px 24px;
+  gap: 16px;
+}
+
+.contact__result-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact__result-icon--success {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34D399;
+  border: 2px solid rgba(52, 211, 153, 0.3);
+}
+
+.contact__result-icon--error {
+  background: rgba(248, 113, 113, 0.12);
+  color: #F87171;
+  border: 2px solid rgba(248, 113, 113, 0.3);
+}
+
+.contact__result-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.contact__result--success .contact__result-title {
+  color: #34D399;
+}
+
+.contact__result--error .contact__result-title {
+  color: #F87171;
+}
+
+.contact__result-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+.contact__result-link {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.contact__result-btn {
   margin-top: 8px;
-  line-height: 1.6;
+  padding: 10px 24px;
+  background: var(--gradient-accent);
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition-base);
+  font-family: inherit;
+}
+
+.contact__result-btn:hover {
+  opacity: 0.9;
+}
+
+.contact__result-btn--error {
+  background: transparent;
+  color: #F87171;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.contact__result-btn--error:hover {
+  background: rgba(248, 113, 113, 0.08);
+}
+
+/* ---- Hire Me Modal ---- */
+.hire-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.hire-modal__box {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.hire-modal__box .contact__form-card {
+  padding: 36px 40px;
 }
 
 /* Responsive */
@@ -232,5 +455,9 @@
 
   .contact__form-row {
     grid-template-columns: 1fr;
+  }
+
+  .hire-modal__box .contact__form-card {
+    padding: 28px 20px;
   }
 }

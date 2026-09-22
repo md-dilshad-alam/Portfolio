@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { MapPin, GraduationCap, Target, CheckCircle2, User } from "lucide-react";
+import { Target, CheckCircle2, User } from "lucide-react";
 import { aboutData, personalInfo } from "../data/index";
 import photo from "../assets/public/photo.jpeg";
 import resume from "../assets/public/resume.pdf";
@@ -115,38 +115,6 @@ const About = () => {
               ))}
             </motion.div>
 
-            {/* Education */}
-            <motion.div
-              className="about__education"
-              custom={0.55}
-              variants={fadeUp}
-              initial="hidden"
-              animate={isInView ? "visible" : "hidden"}
-            >
-              <div className="about__section-label">
-                <GraduationCap size={16} />
-                Education
-              </div>
-              {aboutData.education.map((edu, i) => (
-                <div key={i} className="about__edu-card glass-card">
-                  <div className="about__edu-header">
-                    <div>
-                      <h4 className="about__edu-degree">{edu.degree}</h4>
-                      <p className="about__edu-institution">{edu.institution}</p>
-                    </div>
-                    <div className="about__edu-meta">
-                      <span className="about__edu-year">{edu.year}</span>
-                      <span className="about__edu-grade">{edu.grade}</span>
-                    </div>
-                  </div>
-                  <div className="about__edu-location">
-                    <MapPin size={12} />
-                    {edu.location}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-
             {/* CTA */}
             <motion.div
               className="about__actions"
@@ -165,8 +133,9 @@ const About = () => {
                 Download Resume
               </motion.a>
               <motion.a
-                href={`mailto:${personalInfo.email}`}
+                href="#contact"
                 className="btn-secondary"
+                onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
               >

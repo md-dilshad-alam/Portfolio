@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Briefcase, MapPin, Calendar, ChevronRight } from "lucide-react";
+import { Briefcase, MapPin, Calendar, ChevronRight, Zap } from "lucide-react";
 import { experienceData } from "../data/index";
 import "./Experience.css";
 
@@ -31,7 +31,7 @@ const Experience = () => {
             <motion.div
               key={exp.id}
               className="experience__item"
-              initial={{ opacity: 0, x: index % 2 === 0 ? -60 : 60 }}
+              initial={{ opacity: 0, x: -60 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.75, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
             >
@@ -50,22 +50,39 @@ const Experience = () => {
 
               {/* Card */}
               <motion.div
-                className="experience__card glass-card"
+                className={`experience__card glass-card ${exp.flagship ? "experience__card--flagship" : ""}`}
+                style={exp.flagship ? { borderColor: `${exp.color}30` } : {}}
                 whileHover={{
-                  scale: 1.02,
-                  boxShadow: `0 20px 60px ${exp.color}18`,
-                  borderColor: `${exp.color}30`,
+                  scale: 1.015,
+                  boxShadow: `0 24px 70px ${exp.color}20`,
+                  borderColor: `${exp.color}45`,
                 }}
                 transition={{ duration: 0.3 }}
               >
+                {/* Flagship glow accent */}
+                {exp.flagship && (
+                  <div
+                    className="experience__flagship-accent"
+                    style={{ background: `linear-gradient(90deg, ${exp.color}20, transparent)` }}
+                  />
+                )}
+
                 {/* Card top */}
                 <div className="experience__card-top">
                   <div className="experience__card-left">
-                    <div
-                      className="experience__type-badge"
-                      style={{ color: exp.color, background: `${exp.color}12`, borderColor: `${exp.color}25` }}
-                    >
-                      {exp.type}
+                    <div className="experience__badges-row">
+                      <div
+                        className="experience__type-badge"
+                        style={{ color: exp.color, background: `${exp.color}12`, borderColor: `${exp.color}25` }}
+                      >
+                        {exp.type}
+                      </div>
+                      {exp.flagship && (
+                        <div className="experience__flagship-badge">
+                          <Zap size={10} />
+                          Most Relevant
+                        </div>
+                      )}
                     </div>
                     <h3 className="experience__role" style={{ color: exp.color }}>
                       {exp.role}
@@ -91,15 +108,45 @@ const Experience = () => {
                 {/* Description */}
                 <p className="experience__desc">{exp.description}</p>
 
-                {/* Achievements */}
-                <div className="experience__achievements">
-                  {exp.achievements.map((a, i) => (
-                    <div key={i} className="experience__achievement">
-                      <ChevronRight size={13} style={{ color: exp.color, flexShrink: 0 }} />
-                      <span>{a}</span>
+                {/* Flagship: Key Work highlights */}
+                {exp.flagship && exp.highlights && (
+                  <div className="experience__highlights">
+                    <div className="experience__highlights-label">
+                      <Zap size={13} style={{ color: exp.color }} />
+                      Key Work
                     </div>
-                  ))}
-                </div>
+                    <div className="experience__highlights-grid">
+                      {exp.highlights.map((h, i) => (
+                        <div
+                          key={i}
+                          className="experience__highlight-card"
+                          style={{ borderColor: `${exp.color}20`, background: `${exp.color}06` }}
+                        >
+                          <div
+                            className="experience__highlight-title"
+                            style={{ color: exp.color }}
+                          >
+                            <ChevronRight size={12} style={{ flexShrink: 0 }} />
+                            {h.label}
+                          </div>
+                          <p className="experience__highlight-detail">{h.detail}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Standard achievements for non-flagship */}
+                {!exp.flagship && (
+                  <div className="experience__achievements">
+                    {exp.achievements.map((a, i) => (
+                      <div key={i} className="experience__achievement">
+                        <ChevronRight size={13} style={{ color: exp.color, flexShrink: 0 }} />
+                        <span>{a}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Tech */}
                 <div className="experience__tech">

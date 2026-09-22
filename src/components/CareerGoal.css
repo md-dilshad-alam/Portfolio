@@ -48,9 +48,15 @@
 }
 
 .cg__desc {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.8;
   color: var(--text-secondary);
+}
+
+.cg__desc--detail {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-top: -8px;
 }
 
 .cg__cta {

@@ -132,6 +132,9 @@
   text-decoration: none;
   transition: var(--transition-base);
   white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 /* Hamburger */
@@ -198,6 +201,10 @@
   border-radius: var(--radius-full);
   text-decoration: none;
   text-align: center;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  width: calc(100% - 32px);
 }
 
 /* Responsive */
