@@ -1,0 +1,122 @@
+.career-goal {
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.career-goal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+  opacity: 0.2;
+}
+
+/* Background orb */
+.cg__bg-orb {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.07) 0%, transparent 70%);
+  bottom: -200px;
+  right: -100px;
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+/* Inner layout */
+.cg__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Left */
+.cg__left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cg__title {
+  margin-bottom: 0;
+}
+
+.cg__desc {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.cg__cta {
+  align-self: flex-start;
+}
+
+/* Right */
+.cg__right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cg__roles-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-primary);
+  margin-bottom: 4px;
+}
+
+/* Role cards */
+.cg__roles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cg__role-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--border-card);
+  cursor: default;
+  transition: var(--transition-base);
+}
+
+.cg__role-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  flex-shrink: 0;
+}
+
+.cg__role-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cg__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .cg__cta {
+    align-self: stretch;
+    justify-content: center;
+  }
+}

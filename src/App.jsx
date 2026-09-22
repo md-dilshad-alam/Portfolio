@@ -5,8 +5,12 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
-import Experience from "./components/Experience";
 import Projects from "./components/Projects";
+import Experience from "./components/Experience";
+import Education from "./components/Education";
+import Certifications from "./components/Certifications";
+import WhatIBuild from "./components/WhatIBuild";
+import CareerGoal from "./components/CareerGoal";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -30,9 +34,13 @@ function App() {
           <main>
             <Hero />
             <About />
-            <Skills />
             <Experience />
+            <Skills />
             <Projects />
+            <Education />
+            <Certifications />
+            <WhatIBuild />
+            <CareerGoal />
             <Contact />
           </main>
           <Footer />

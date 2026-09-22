@@ -1,10 +1,12 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { GraduationCap, Award, Cloud, Cpu, ExternalLink, ShieldCheck } from "lucide-react";
+import {
+  GraduationCap, Award, Cloud, Cpu, ExternalLink, ShieldCheck, Monitor, Trophy,
+} from "lucide-react";
 import { certificationsData } from "../data/index";
 import "./Certifications.css";
 
-const iconMap = { GraduationCap, Award, Cloud, Cpu, ShieldCheck };
+const iconMap = { GraduationCap, Award, Cloud, Cpu, ShieldCheck, Monitor, Trophy };
 
 const Certifications = () => {
   const ref = useRef(null);
@@ -21,9 +23,9 @@ const Certifications = () => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="section-badge"><Award size={12} /> Certifications</span>
-          <h2 className="section-title">Credentials & Learning</h2>
+          <h2 className="section-title">Certifications &amp; Achievements</h2>
           <p className="section-subtitle">
-            Continuous learning through industry-recognized certifications from global leaders in AI and cloud.
+            Industry certifications, online courses, and recognitions that demonstrate continuous learning.
           </p>
         </motion.div>
 
@@ -66,16 +68,18 @@ const Certifications = () => {
                   <p className="certs__issuer">{cert.issuer}</p>
                   <div className="certs__footer">
                     <span className="certs__date">{cert.date}</span>
-                    <motion.a
-                      href={cert.credentialUrl}
-                      className="certs__link"
-                      style={{ color: cert.color }}
-                      whileHover={{ x: 3 }}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View Credential <ExternalLink size={12} />
-                    </motion.a>
+                    {cert.credentialUrl && cert.credentialUrl !== "#" ? (
+                      <motion.a
+                        href={cert.credentialUrl}
+                        className="certs__link"
+                        style={{ color: cert.color }}
+                        whileHover={{ x: 3 }}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View <ExternalLink size={12} />
+                      </motion.a>
+                    ) : null}
                   </div>
                 </div>
 

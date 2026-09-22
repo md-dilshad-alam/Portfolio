@@ -21,7 +21,7 @@ const Experience = () => {
           <span className="section-badge"><Briefcase size={12} /> Experience</span>
           <h2 className="section-title">Work History</h2>
           <p className="section-subtitle">
-            Hands-on experience building AI systems and full-stack applications in real-world production environments.
+            Hands-on internship experience building AI systems, backend APIs, and full-stack applications.
           </p>
         </motion.div>
 

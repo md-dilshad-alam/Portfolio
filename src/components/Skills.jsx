@@ -1,12 +1,12 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import {
-  Code2, Monitor, Server, Brain, Database, Wrench, Layers,
+  Code2, Monitor, Server, Brain, Database, Wrench, Layers, Bot, Zap, BookOpen,
 } from "lucide-react";
 import { skillsData } from "../data/index";
 import "./Skills.css";
 
-const iconMap = { Code2, Monitor, Server, Brain, Database, Wrench, Layers };
+const iconMap = { Code2, Monitor, Server, Brain, Database, Wrench, Layers, Bot, Zap, BookOpen };
 
 const containerVariants = {
   hidden: {},
@@ -42,9 +42,9 @@ const Skills = () => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="section-badge"><Code2 size={12} /> Skills & Tech</span>
-          <h2 className="section-title">My Tech Arsenal</h2>
+          <h2 className="section-title">Technical Skills</h2>
           <p className="section-subtitle">
-            A curated set of tools and technologies I use to build intelligent, scalable, production-ready applications.
+            Tools and technologies I use to build intelligent, scalable, production-ready AI applications and web products.
           </p>
         </motion.div>
 
@@ -89,9 +89,7 @@ const Skills = () => {
                       className="skills__tag"
                       custom={i}
                       variants={tagVariants}
-                      style={{
-                        "--tag-color": category.color,
-                      }}
+                      style={{ "--tag-color": category.color }}
                       whileHover={{ scale: 1.08 }}
                     >
                       {skill}

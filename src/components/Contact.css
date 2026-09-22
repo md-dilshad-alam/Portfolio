@@ -200,8 +200,21 @@
   cursor: default;
 }
 
+.contact__submit--sending {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
 .contact__submit:disabled {
   cursor: default;
+}
+
+.contact__error {
+  font-size: 13px;
+  color: #F87171;
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.6;
 }
 
 /* Responsive */
@@ -216,6 +229,7 @@
   .contact__form-card {
     padding: 28px 20px;
   }
+
   .contact__form-row {
     grid-template-columns: 1fr;
   }

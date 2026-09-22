@@ -76,15 +76,16 @@
 .header__nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   flex: 1;
   justify-content: center;
+  overflow: hidden;
 }
 
 .header__nav-link {
   position: relative;
-  padding: 8px 14px;
-  font-size: 14px;
+  padding: 7px 10px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;

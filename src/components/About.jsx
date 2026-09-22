@@ -65,20 +65,48 @@ const About = () => {
               <span className="section-badge"><User size={12} /> About Me</span>
             </motion.div>
 
-            <motion.h2 className="section-title about__title" custom={0.1} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"}>
-              Building AI-Powered<br />Products at Scale
+            <motion.h2
+              className="section-title about__title"
+              custom={0.1}
+              variants={fadeUp}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+            >
+              AI Engineer &amp; BCA Graduate
             </motion.h2>
 
-            <motion.p className="about__intro" custom={0.2} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"}>
+            <motion.p
+              className="about__intro"
+              custom={0.2}
+              variants={fadeUp}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+            >
               {aboutData.intro}
             </motion.p>
 
-            <motion.p className="about__bio" custom={0.3} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"}>
-              {aboutData.bio}
-            </motion.p>
+            {/* Bio paragraphs */}
+            {aboutData.bio.split("\n\n").map((para, i) => (
+              <motion.p
+                key={i}
+                className="about__bio"
+                custom={0.3 + i * 0.05}
+                variants={fadeUp}
+                initial="hidden"
+                animate={isInView ? "visible" : "hidden"}
+              >
+                {para}
+              </motion.p>
+            ))}
 
             {/* Highlights */}
-            <motion.div className="about__highlights" custom={0.4} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"}>
+            <motion.div
+              className="about__highlights"
+              custom={0.45}
+              variants={fadeUp}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+            >
               {aboutData.highlights.map((h, i) => (
                 <div key={i} className="about__highlight-item">
                   <CheckCircle2 size={15} className="about__highlight-icon" />
@@ -88,7 +116,13 @@ const About = () => {
             </motion.div>
 
             {/* Education */}
-            <motion.div className="about__education" custom={0.5} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"}>
+            <motion.div
+              className="about__education"
+              custom={0.55}
+              variants={fadeUp}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+            >
               <div className="about__section-label">
                 <GraduationCap size={16} />
                 Education
@@ -113,20 +147,17 @@ const About = () => {
               ))}
             </motion.div>
 
-            {/* Career Objective */}
-            <motion.div className="about__objective" custom={0.6} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"}>
-              <div className="about__section-label">
-                <Target size={16} />
-                Career Objective
-              </div>
-              <p className="about__objective-text">{aboutData.careerObjective}</p>
-            </motion.div>
-
             {/* CTA */}
-            <motion.div className="about__actions" custom={0.7} variants={fadeUp} initial="hidden" animate={isInView ? "visible" : "hidden"}>
+            <motion.div
+              className="about__actions"
+              custom={0.65}
+              variants={fadeUp}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+            >
               <motion.a
                 href={resume}
-                download="Md_Dilshad_Alam_Resume.pdf"
+                download
                 className="btn-primary"
                 whileHover={{ scale: 1.04, boxShadow: "0 0 28px rgba(56,189,248,0.4)" }}
                 whileTap={{ scale: 0.97 }}

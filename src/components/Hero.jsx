@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Download, Mail, ArrowDown, Sparkles } from "lucide-react";
+import { Download, ArrowDown, Sparkles, FolderOpen, Briefcase, FolderKanban, GraduationCap } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { personalInfo } from "../data/index";
 import photo from "../assets/public/photo.jpeg";
@@ -15,10 +15,15 @@ const fadeUp = {
   }),
 };
 
+const proofPoints = [
+  { icon: Briefcase,      value: "3+",       label: "Internships"     },
+  { icon: FolderKanban,   value: "10+",      label: "AI & Software Projects" },
+  { icon: GraduationCap,  value: "CGPA 8.50",label: "BCA Graduate"   },
+];
+
 const Hero = () => {
   return (
     <section className="hero" id="hero">
-      {/* Background grid */}
       <div className="hero__bg-grid" aria-hidden="true" />
       <div className="hero__bg-orb hero__bg-orb--1" aria-hidden="true" />
       <div className="hero__bg-orb hero__bg-orb--2" aria-hidden="true" />
@@ -26,126 +31,94 @@ const Hero = () => {
       <div className="hero__inner container">
         {/* Left — Text */}
         <div className="hero__content">
-          <motion.div
-            className="hero__badge"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.1}
-          >
+
+          {/* Available badge */}
+          <motion.div className="hero__badge" variants={fadeUp} initial="hidden" animate="visible" custom={0.1}>
             <Sparkles size={13} />
             Available for opportunities
           </motion.div>
 
-          <motion.h1
-            className="hero__name"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.2}
-          >
+          {/* Name */}
+          <motion.h1 className="hero__name" variants={fadeUp} initial="hidden" animate="visible" custom={0.2}>
             {personalInfo.name}
           </motion.h1>
 
-          <motion.div
-            className="hero__title"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.3}
-          >
+          {/* Title line */}
+          <motion.div className="hero__title" variants={fadeUp} initial="hidden" animate="visible" custom={0.3}>
             <span className="gradient-text">{personalInfo.title}</span>
-            <span className="hero__title-sep" aria-hidden="true"> · </span>
-            <span className="gradient-text">{personalInfo.subtitle}</span>
+            <span className="hero__title-sep" aria-hidden="true"> | </span>
+            <span className="hero__title-sub">{personalInfo.subtitle}</span>
           </motion.div>
 
-          <motion.p
-            className="hero__tagline"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.4}
-          >
-            {personalInfo.tagline}
+          {/* Tagline */}
+          <motion.p className="hero__tagline" variants={fadeUp} initial="hidden" animate="visible" custom={0.35}>
+            Building AI applications that can search, retrieve, reason, and automate real-world tasks.
           </motion.p>
 
+          {/* Proof points */}
+          <motion.div className="hero__proof" variants={fadeUp} initial="hidden" animate="visible" custom={0.42}>
+            {proofPoints.map(({ icon: Icon, value, label }) => (
+              <div key={label} className="hero__proof-item">
+                <div className="hero__proof-icon">
+                  <Icon size={14} />
+                </div>
+                <span className="hero__proof-value">{value}</span>
+                <span className="hero__proof-label">{label}</span>
+              </div>
+            ))}
+          </motion.div>
+
           {/* CTA Buttons */}
-          <motion.div
-            className="hero__actions"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.5}
-          >
+          <motion.div className="hero__actions" variants={fadeUp} initial="hidden" animate="visible" custom={0.5}>
+            <motion.a
+              href="#projects"
+              className="btn-primary hero__btn"
+              onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }}
+              whileHover={{ scale: 1.04, boxShadow: "0 0 32px rgba(56,189,248,0.45)" }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <FolderOpen size={16} />
+              View Projects
+            </motion.a>
             <motion.a
               href={resume}
-              download="Md_Dilshad_Alam_Resume.pdf"
-              className="btn-primary hero__btn"
-              whileHover={{ scale: 1.04, boxShadow: "0 0 32px rgba(56,189,248,0.45)" }}
+              download
+              className="btn-secondary hero__btn"
+              whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
             >
               <Download size={16} />
               Download Resume
             </motion.a>
-            <motion.a
-              href="#contact"
-              className="btn-secondary hero__btn"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <Mail size={16} />
-              Contact Me
-            </motion.a>
           </motion.div>
 
           {/* Social Links */}
-          <motion.div
-            className="hero__socials"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.6}
-          >
-            <span className="hero__socials-label">Find me on</span>
-            <div className="hero__social-links">
-              <motion.a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero__social-link"
-                whileHover={{ scale: 1.15, y: -3 }}
-                whileTap={{ scale: 0.92 }}
-                aria-label="GitHub"
-              >
-                <FaGithub size={18} />
-              </motion.a>
-              <motion.a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero__social-link"
-                whileHover={{ scale: 1.15, y: -3 }}
-                whileTap={{ scale: 0.92 }}
-                aria-label="LinkedIn"
-              >
-                <FaLinkedin size={18} />
-              </motion.a>
-            </div>
+          <motion.div className="hero__socials" variants={fadeUp} initial="hidden" animate="visible" custom={0.6}>
+            <motion.a
+              href={personalInfo.github}
+              target="_blank" rel="noopener noreferrer"
+              className="hero__social-btn"
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              aria-label="GitHub"
+            >
+              <FaGithub size={16} /> GitHub
+            </motion.a>
+            <motion.a
+              href={personalInfo.linkedin}
+              target="_blank" rel="noopener noreferrer"
+              className="hero__social-btn hero__social-btn--linkedin"
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              aria-label="LinkedIn"
+            >
+              <FaLinkedin size={16} /> LinkedIn
+            </motion.a>
           </motion.div>
 
-          {/* Tech stack tags */}
-          <motion.div
-            className="hero__tech"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.7}
-          >
-            {["LangChain", "FastAPI", "RAG", "LLMs", "React", "Next.js"].map((t) => (
+          {/* Tech tags */}
+          <motion.div className="hero__tech" variants={fadeUp} initial="hidden" animate="visible" custom={0.7}>
+            {["LangChain", "FastAPI", "RAG", "LLMs", "Python", "React.js"].map((t) => (
               <span key={t} className="hero__tech-tag">{t}</span>
             ))}
           </motion.div>
@@ -168,8 +141,6 @@ const Hero = () => {
             whileHover={{ scale: 1.03 }}
             transition={{ duration: 0.4 }}
           />
-
-          {/* Floating badge */}
           <motion.div
             className="hero__float-badge hero__float-badge--ai"
             animate={{ y: [0, -8, 0] }}
@@ -178,7 +149,6 @@ const Hero = () => {
             <div className="hero__float-dot" />
             <span>AI Engineer</span>
           </motion.div>
-
           <motion.div
             className="hero__float-badge hero__float-badge--open"
             animate={{ y: [0, 8, 0] }}
@@ -200,10 +170,7 @@ const Hero = () => {
         transition={{ delay: 1.2 }}
         aria-label="Scroll to About section"
       >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
           <ArrowDown size={20} />
         </motion.div>
         <span>Scroll down</span>

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Mail, Phone, MapPin, Download, Send, MessageCircle, CheckCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Download, Send, MessageCircle, CheckCircle, Globe } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { personalInfo } from "../data/index";
 import resume from "../assets/public/resume.pdf";
@@ -13,13 +13,6 @@ const contactLinks = [
     value: "dilshadalam0253@gmail.com",
     href: "mailto:dilshadalam0253@gmail.com",
     color: "#38BDF8",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+91 8603117274",
-    href: "tel:+918603117274",
-    color: "#34D399",
   },
   {
     icon: FaLinkedin,
@@ -36,9 +29,16 @@ const contactLinks = [
     color: "#F472B6",
   },
   {
+    icon: Globe,
+    label: "Portfolio",
+    value: "dilshad-ai-portfolio.netlify.app",
+    href: "https://dilshad-ai-portfolio.netlify.app",
+    color: "#34D399",
+  },
+  {
     icon: MapPin,
     label: "Location",
-    value: "Patna, Bihar, India",
+    value: "Begusarai, Bihar, India",
     href: null,
     color: "#FBBF24",
   },
@@ -47,7 +47,7 @@ const contactLinks = [
     label: "Resume",
     value: "Download CV",
     href: resume,
-    download: "Md_Dilshad_Alam_Resume.pdf",
+    download: true,
     color: "#A78BFA",
   },
 ];
@@ -56,18 +56,43 @@ const Contact = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Placeholder submit — wire to EmailJS / Formspree in production
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-    setForm({ name: "", email: "", subject: "", message: "" });
+    setSending(true);
+    setError(false);
+
+    try {
+      const res = await fetch("https://formspree.io/f/xjykwewo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: form.message,
+        }),
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+        setForm({ name: "", email: "", subject: "", message: "" });
+        setTimeout(() => setSubmitted(false), 5000);
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -81,7 +106,7 @@ const Contact = () => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="section-badge"><MessageCircle size={12} /> Contact</span>
-          <h2 className="section-title">Let's Work Together</h2>
+          <h2 className="section-title">Let's Connect</h2>
           <p className="section-subtitle">
             I'm actively seeking AI Engineer or Generative AI Engineer roles. Let's connect and build something great.
           </p>
@@ -222,15 +247,26 @@ const Contact = () => {
 
                 <motion.button
                   type="submit"
-                  className={`contact__submit ${submitted ? "contact__submit--sent" : ""}`}
-                  whileHover={!submitted ? { scale: 1.02, boxShadow: "0 0 32px rgba(56,189,248,0.45)" } : {}}
-                  whileTap={!submitted ? { scale: 0.98 } : {}}
-                  disabled={submitted}
+                  className={`contact__submit ${submitted ? "contact__submit--sent" : ""} ${sending ? "contact__submit--sending" : ""}`}
+                  whileHover={!submitted && !sending ? { scale: 1.02, boxShadow: "0 0 32px rgba(56,189,248,0.45)" } : {}}
+                  whileTap={!submitted && !sending ? { scale: 0.98 } : {}}
+                  disabled={submitted || sending}
                 >
                   {submitted ? (
                     <>
                       <CheckCircle size={16} />
                       Message Sent!
+                    </>
+                  ) : sending ? (
+                    <>
+                      <motion.span
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                        style={{ display: "inline-flex" }}
+                      >
+                        <Send size={16} />
+                      </motion.span>
+                      Sending...
                     </>
                   ) : (
                     <>
@@ -239,6 +275,12 @@ const Contact = () => {
                     </>
                   )}
                 </motion.button>
+
+                {error && (
+                  <p className="contact__error">
+                    Something went wrong. Please try again or email directly at dilshadalam0253@gmail.com
+                  </p>
+                )}
               </form>
             </div>
           </motion.div>
